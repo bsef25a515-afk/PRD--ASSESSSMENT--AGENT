@@ -77,7 +77,7 @@ def ask_model(prd_text):
         method="POST"
     )
 
-        try:
+            try:
         with urllib.request.urlopen(req, timeout=600) as response:
             result = json.loads(response.read().decode())
     except urllib.error.HTTPError as e:
