@@ -77,12 +77,14 @@ def ask_model(prd_text):
         method="POST"
     )
 
-            try:
+    try:
         with urllib.request.urlopen(req, timeout=600) as response:
             result = json.loads(response.read().decode())
     except urllib.error.HTTPError as e:
         error_details = e.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"Groq API error ({e.code}): {error_details}") from e
+        raise RuntimeError(
+            f"Groq API error ({e.code}): {error_details}"
+        ) from e
 
     return result["choices"][0]["message"]["content"]
 
@@ -94,4 +96,5 @@ def section(answer, start, end):
         re.S
     )
     return match.group(1).strip() if match else ""
+
 
